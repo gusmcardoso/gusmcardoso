@@ -15,8 +15,8 @@ Boa parte do trabalho é para clientes e fica em repositórios privados; os proj
 
 <!-- PROJETOS:INICIO -->
 <p align="left">
-  <a href="https://github.com/gusmcardoso/uivo"><img src="assets/projeto-uivo.svg" alt="uivo: Monitor de saúde de sites: uptime, SSL, domínio, segurança e relatório em PDF" width="49%" /></a>
   <a href="https://github.com/gusmcardoso/portfolio"><img src="assets/projeto-portfolio.svg" alt="portfolio: Meu site pessoal, com CI/CD, container e deploy automático" width="49%" /></a>
+  <a href="https://github.com/gusmcardoso/uivo"><img src="assets/projeto-uivo.svg" alt="uivo: Monitor de saúde de sites: uptime, SSL, domínio, segurança e relatório em PDF" width="49%" /></a>
 </p>
 <!-- PROJETOS:FIM -->
 
