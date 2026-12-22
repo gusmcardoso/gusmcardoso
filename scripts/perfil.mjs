@@ -308,10 +308,11 @@ function sala(d) {
 
   // estante: a stack em livros
   const stack = [
-    ['PHP', '#4f5d95'], ['Laravel', '#ff2d20'], ['TypeScript', '#3178c6'], ['JavaScript', '#f1e05a'],
-    ['Node.js', '#3c873a'], ['Python', '#3572a5'], ['React', '#61dafb'], ['WordPress', '#21759b'],
-    ['Docker', '#2496ed'], ['GitHub Actions', '#2088ff'], ['Nginx', '#009639'], ['Power BI', '#f2c811'],
+    ['PHP', '#4f5d95'], ['Laravel', '#ff2d20'], ['Symfony', '#d8d8d8'], ['PHPUnit', '#3c9cd7'],
+    ['PostgreSQL', '#336791'], ['MySQL', '#f29111'], ['Docker', '#2496ed'],
+    ['GitHub Actions', '#2088ff'], ['TypeScript', '#3178c6'], ['Node.js', '#3c873a'],
   ];
+  const porPrateleira = [4, 3, 3];
   const bx = 6;
   px(bx, 16, 26, 51, '#2a1f12');
   px(bx + 1, 17, 24, 49, '#140f08');
@@ -319,7 +320,7 @@ function sala(d) {
   for (const shelf of [0, 1, 2]) {
     const sy = 17 + shelf * 16;
     let x = bx + 2;
-    for (let k = 0; k < 4; k++, i++) {
+    for (let k = 0; k < porPrateleira[shelf]; k++, i++) {
       const [name, color] = stack[i];
       const h = 9 + ((i * 7) % 5);
       const w = 4 + (i % 2);
@@ -430,10 +431,10 @@ function cabecalho() {
   const gm = pixelText('GM', 28 + 24, 30, 6, P.text);
   inner += gm.svg + pixelText('}', 28 + 24 + gm.width + 6, 30, 6, P.orange).svg;
   inner += pixelText('Gustavo Martins', 160, 28, 4, P.text).svg;
-  inner += pixelText('analista de sistemas · fullstack e devops', 160, 58, 2, P.green).svg;
+  inner += pixelText('desenvolvedor backend php', 160, 58, 2, P.green).svg;
   inner += pixelText('porto nacional / to · brasil', 160, 76, 2, P.muted).svg;
-  inner += `<text x="${w - 28}" y="92" text-anchor="end" fill="${P.muted}" font-family="ui-monospace,Consolas,monospace" font-size="11.5">php · laravel · typescript · react · docker · actions</text>`;
-  return frame(w, h, inner, 'Gustavo Martins: analista de sistemas, fullstack e DevOps, Porto Nacional/TO.');
+  inner += `<text x="${w - 28}" y="104" text-anchor="end" fill="${P.muted}" font-family="ui-monospace,Consolas,monospace" font-size="11.5">php · laravel · symfony · postgresql · mysql · phpunit · docker · actions</text>`;
+  return frame(w, h, inner, 'Gustavo Martins: desenvolvedor backend PHP, Porto Nacional/TO.');
 }
 
 function numeros(d) {
@@ -516,6 +517,34 @@ const ICONS = {
     '............',
     '............',
   ],
+  'provably-fair': [
+    '............',
+    '....####....',
+    '...#....#...',
+    '...#....#...',
+    '..########..',
+    '..#......#..',
+    '..#..##..#..',
+    '..#..##..#..',
+    '..#......#..',
+    '..########..',
+    '............',
+    '............',
+  ],
+  'nfe-api': [
+    '............',
+    '..######....',
+    '..#....##...',
+    '..#.....#...',
+    '..#.###.#...',
+    '..#.....#...',
+    '..#.###.#...',
+    '..#.....#...',
+    '..#.###.#...',
+    '..#######...',
+    '............',
+    '............',
+  ],
   _: [
     '............',
     '############',
@@ -532,10 +561,20 @@ const ICONS = {
   ],
 };
 
+/** Projetos em destaque no perfil, nesta ordem. Um repositório privado aparece com os dados daqui e sem link. */
+const FIXOS = ['provably-fair', 'uivo', 'nfe-api'];
+
 const DESCRICOES = {
+  'provably-fair': 'Biblioteca PHP de resultados verificáveis: SHA-256, HMAC e sorteio sem viés',
   uivo: 'Monitor de saúde de sites: uptime, SSL, domínio, segurança e relatório em PDF',
-  portfolio: 'Meu site pessoal, com CI/CD, container e deploy automático',
+  'nfe-api': 'API em Laravel que emite NF-e em homologação, com fila e idempotência',
 };
+
+const LINGUAGEM = { 'provably-fair': 'PHP', 'nfe-api': 'PHP' };
+
+/** Os projetos fixos: os públicos com os dados do GitHub, os privados só com a descrição. */
+const fixos = (repos) =>
+  FIXOS.map((name) => repos.find((r) => r.name === name) ?? { name, private: true, description: null, language: LINGUAGEM[name] ?? null, html_url: null });
 
 function projeto(r) {
   const w = 430;
@@ -548,15 +587,15 @@ function projeto(r) {
     }),
   );
   inner += pixelText(r.name, 118, 26, 3, P.orange).svg;
-  const desc = (r.description || DESCRICOES[r.name] || 'ver projeto').trim();
+  const desc = (DESCRICOES[r.name] || r.description || 'ver projeto').trim();
   // quebra em até 2 linhas que cabem no card (~42 caracteres cada)
   const cut = desc.lastIndexOf(' ', 42);
   const lines = desc.length > 42 && cut > 0 ? [desc.slice(0, cut), desc.slice(cut + 1)] : [desc];
   lines.forEach((l, k) => {
     inner += `<text x="118" y="${62 + k * 15}" fill="${P.text}" font-family="ui-monospace,Consolas,monospace" font-size="11.5">${esc(l.length > 44 ? `${l.slice(0, 43)}…` : l)}</text>`;
   });
-  const when = new Date(r.pushed_at).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', timeZone: TZ }).replace('.', '');
-  inner += `<text x="118" y="102" fill="${P.muted}" font-family="ui-monospace,Consolas,monospace" font-size="11">${esc(r.language ?? '—')} · ★ ${r.stargazers_count} · ${esc(when)}</text>`;
+  const when = r.private ? 'repositório privado' : `★ ${r.stargazers_count} · ${new Date(r.pushed_at).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', timeZone: TZ }).replace('.', '')}`;
+  inner += `<text x="118" y="102" fill="${P.muted}" font-family="ui-monospace,Consolas,monospace" font-size="11">${esc(r.language ?? '—')} · ${esc(when)}</text>`;
   return frame(w, h, inner, `${r.name}: ${desc}`);
 }
 
@@ -566,8 +605,10 @@ function updateReadme(repos) {
   const file = path.join(ROOT, 'README.md');
   const md = readFileSync(file, 'utf8');
   const cards = repos
-    .slice(0, 6)
-    .map((r) => `  <a href="${r.html_url}"><img src="assets/projeto-${r.name}.svg" alt="${esc(r.name)}: ${esc(r.description || DESCRICOES[r.name] || 'ver projeto')}" width="49%" /></a>`)
+    .map((r) => {
+      const img = `<img src="assets/projeto-${r.name}.svg" alt="${esc(r.name)}: ${esc(DESCRICOES[r.name] || r.description || 'ver projeto')}${r.private ? ' (repositório privado)' : ''}" width="49%" />`;
+      return `  ${r.html_url ? `<a href="${r.html_url}">${img}</a>` : img}`;
+    })
     .join('\n');
   const block = `<!-- PROJETOS:INICIO -->\n<p align="left">\n${cards}\n</p>\n<!-- PROJETOS:FIM -->`;
   const next = md.replace(/<!-- PROJETOS:INICIO -->[\s\S]*?<!-- PROJETOS:FIM -->/, block);
@@ -580,8 +621,9 @@ writeFileSync(path.join(ASSETS, 'sala.svg'), sala(d));
 writeFileSync(path.join(ASSETS, 'cabecalho.svg'), cabecalho());
 writeFileSync(path.join(ASSETS, 'numeros.svg'), numeros(d));
 writeFileSync(path.join(ASSETS, 'atividade.svg'), atividade(d));
-for (const r of d.repos.slice(0, 6)) writeFileSync(path.join(ASSETS, `projeto-${r.name}.svg`), projeto(r));
-updateReadme(d.repos);
+const projetos = fixos(d.repos);
+for (const r of projetos) writeFileSync(path.join(ASSETS, `projeto-${r.name}.svg`), projeto(r));
+updateReadme(projetos);
 console.log(
   JSON.stringify({
     repos: d.repos.map((r) => r.name),

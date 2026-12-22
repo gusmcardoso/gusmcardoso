@@ -4,10 +4,13 @@
 
 <br />
 
-<img src="assets/cabecalho.svg" alt="Gustavo Martins: analista de sistemas, fullstack e DevOps, Porto Nacional/TO. Stack: PHP, Laravel, TypeScript, React, Docker, GitHub Actions." width="100%" />
+<img src="assets/cabecalho.svg" alt="Gustavo Martins: desenvolvedor backend PHP, Porto Nacional/TO. Stack: PHP (Laravel e Symfony), PostgreSQL, MySQL, PHPUnit, Docker e GitHub Actions." width="100%" />
 
-Construo sistemas web, sites e a infraestrutura que mantém tudo no ar, do banco de dados ao deploy.
-Boa parte do trabalho é para clientes e fica em repositórios privados; os projetos estão descritos no [portfólio](https://gustavom.vercel.app).
+Desenvolvedor Backend PHP. Construo APIs e sistemas web, do banco de dados ao deploy.
+
+**Stack principal:** PHP (Laravel e Symfony), PostgreSQL, MySQL, PHPUnit, Docker e GitHub Actions. Também trabalho com TypeScript e Node.js.
+
+Boa parte do trabalho é para clientes e fica em repositórios privados; os projetos estão descritos no [portfólio](https://gmsocial.com.br).
 
 <img src="assets/numeros.svg" alt="Números do ano no GitHub: contribuições, pull requests, sites no ar e maior sequência" width="100%" />
 
@@ -15,15 +18,16 @@ Boa parte do trabalho é para clientes e fica em repositórios privados; os proj
 
 <!-- PROJETOS:INICIO -->
 <p align="left">
+  <a href="https://github.com/gusmcardoso/provably-fair"><img src="assets/projeto-provably-fair.svg" alt="provably-fair: Biblioteca PHP de resultados verificáveis: SHA-256, HMAC e sorteio sem viés" width="49%" /></a>
   <a href="https://github.com/gusmcardoso/uivo"><img src="assets/projeto-uivo.svg" alt="uivo: Monitor de saúde de sites: uptime, SSL, domínio, segurança e relatório em PDF" width="49%" /></a>
-  <a href="https://github.com/gusmcardoso/portfolio"><img src="assets/projeto-portfolio.svg" alt="portfolio: Meu site pessoal, com CI/CD, container e deploy automático" width="49%" /></a>
+  <img src="assets/projeto-nfe-api.svg" alt="nfe-api: API em Laravel que emite NF-e em homologação, com fila e idempotência (repositório privado)" width="49%" />
 </p>
 <!-- PROJETOS:FIM -->
 
 <img src="assets/atividade.svg" alt="Atividade no GitHub: grade de contribuições do último ano e sequências" width="100%" />
 
 <p>
-  <a href="https://gustavom.vercel.app"><b>Portfólio</b></a> ·
+  <a href="https://gmsocial.com.br"><b>Portfólio</b></a> ·
   <a href="https://www.linkedin.com/in/gustavomartinsc">LinkedIn</a> ·
   <a href="mailto:gustavo@rodokarlla.com.br">E-mail</a> ·
   <sub>sala atualizada a cada 4 h por GitHub Actions</sub>
