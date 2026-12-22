@@ -20,7 +20,7 @@ Boa parte do trabalho é para clientes e fica em repositórios privados; os proj
 <p align="left">
   <a href="https://github.com/gusmcardoso/provably-fair"><img src="assets/projeto-provably-fair.svg" alt="provably-fair: Biblioteca PHP de resultados verificáveis: SHA-256, HMAC e sorteio sem viés" width="49%" /></a>
   <a href="https://github.com/gusmcardoso/uivo"><img src="assets/projeto-uivo.svg" alt="uivo: Monitor de saúde de sites: uptime, SSL, domínio, segurança e relatório em PDF" width="49%" /></a>
-  <img src="assets/projeto-nfe-api.svg" alt="nfe-api: API em Laravel que emite NF-e em homologação, com fila e idempotência (repositório privado)" width="49%" />
+  <a href="https://github.com/gusmcardoso/nfe-api"><img src="assets/projeto-nfe-api.svg" alt="nfe-api: API em Laravel que emite NF-e em homologação, com fila e idempotência" width="49%" /></a>
 </p>
 <!-- PROJETOS:FIM -->
 
